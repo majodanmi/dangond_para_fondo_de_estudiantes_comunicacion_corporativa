@@ -471,7 +471,7 @@
             <p class="hero-sub">Comunicación estratégica respaldada por datos. Liderazgo real. Propuestas que importan para quienes importan: tú.</p>
             <div class="hero-actions">
                 <a href="#" class="btn-main" onclick="openCampaignModal(event)">Haz que las ideas pasen →</a>
-                <a href="#about" class="btn-ghost">Conóceme</a>
+                <a href="#" class="btn-ghost" onclick="openFondoModal(event)">¿Qué es el fondo de estudiantes?</a>
             </div>
         </div>
         <div class="hero-photo-wrap">
@@ -546,9 +546,9 @@
     <div class="proposals-grid">
         <div class="prop-card">
             <div class="prop-num">01</div>
-            <h3>Comunicación Transparente</h3>
-            <p>Un dashboard accesible para toda la comunidad: qué tiene el fondo, en qué se invierte, qué proyectos están activos. Información clara, en tiempo real, sin intermediarios.</p>
-            <span class="prop-tag">→ Transparencia radical</span>
+            <h3>Espacios de Co-inteligencia</h3>
+            <p>Talleres y encuentros prácticos para que los estudiantes aprendan a usar la IA como aliada: en sus proyectos, investigaciones y vida universitaria. Porque el futuro no espera, y tú tampoco deberías.</p>
+            <span class="prop-tag">→ Aprender juntos</span>
         </div>
         <div class="prop-card">
             <div class="prop-num">02</div>
@@ -573,7 +573,7 @@
         <p>Esta campaña no es mía sola. Es de todos los que creen que una comunicación más estratégica, honesta y cercana puede cambiar la experiencia universitaria.</p>
         <div class="cta-btns">
             <button class="btn-main" onclick="openModal(event)">Escríbeme →</button>
-            <a href="https://canva.link/6zlf44y9cgayrry" target="_blank" class="btn-dark">Échale un vistazo al futuro →</a>
+            <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=MRalrP4ADUmRqxY--HJg7vA2vYqwTUZJpAYJGNchOhJUM1pNVlMyQkMzRFFCQzk3UEhBVU1GTk84Sy4u" target="_blank" class="btn-dark">¿Listo para ser escuchado? →</a>
         </div>
     </div>
 </section>
@@ -584,6 +584,29 @@
     <p>Candidata · Representante de Comunicación Corporativa</p>
     <p>Comunicación con propósito. Liderazgo con datos.</p>
 </footer>
+
+<!-- FONDO MODAL -->
+<div class="modal-overlay" id="fondoModal" onclick="closeFondoModalOutside(event)">
+    <div class="modal-box" style="max-width: 520px; text-align: left;">
+        <button class="modal-close" onclick="closeFondoModal()">✕</button>
+        <div class="modal-icon" style="margin-left:0;">🎓</div>
+        <h3 style="text-align:left; font-size:1.8rem; line-height:1.2;">El Fondo de<br><span style="color:var(--green); font-style:italic; font-weight:300;">Estudiantes</span></h3>
+        <p style="text-align:left; margin-top:0.75rem; margin-bottom:1.2rem; font-size:0.95rem; line-height:1.7; color:var(--text-mid);">
+            El Fondo de Estudiantes está compuesto por representantes de cada uno de los programas de la Universidad, quienes conforman la <strong style="color:var(--navy);">Junta del Fondo de Estudiantes</strong>.
+        </p>
+        <div style="background:var(--green-light); border-left: 3px solid var(--green); border-radius:0 0.5rem 0.5rem 0; padding:1rem 1.2rem; margin-bottom:1.2rem;">
+            <p style="font-size:0.92rem; color:var(--navy); font-weight:500; line-height:1.6; margin:0;">
+                Es el espacio donde los estudiantes presentan iniciativas que mejoran la vida universitaria y participan en la administración del presupuesto para financiar inversiones y servicios de Bienestar.
+            </p>
+        </div>
+        <p style="font-size:0.92rem; color:var(--text-mid); line-height:1.7; font-style:italic;">
+            A través de su función, se promueve una cultura de valores, servicio y participación activa en el campus.
+        </p>
+        <div style="margin-top:1.8rem;">
+            <a href="#proposals" onclick="closeFondoModal()" class="btn-main" style="display:inline-block;">Ver mis propuestas →</a>
+        </div>
+    </div>
+</div>
 
 <!-- CAMPAIGN MODAL -->
 <div class="modal-overlay" id="campaignModal" onclick="closeCampaignModalOutside(event)">
@@ -612,6 +635,18 @@
 </div>
 
 <script>
+    function openFondoModal(e) {
+        if (e) e.preventDefault();
+        document.getElementById('fondoModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeFondoModal() {
+        document.getElementById('fondoModal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    function closeFondoModalOutside(e) {
+        if (e.target === document.getElementById('fondoModal')) closeFondoModal();
+    }
     function openCampaignModal(e) {
         if (e) e.preventDefault();
         document.getElementById('campaignModal').classList.add('active');
@@ -664,7 +699,7 @@
         if (e.target === document.getElementById('contactModal')) closeModal();
     }
     document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') { closeModal(); closeCampaignModal(); }
+        if (e.key === 'Escape') { closeModal(); closeCampaignModal(); closeFondoModal(); }
     });
 </script>
 
